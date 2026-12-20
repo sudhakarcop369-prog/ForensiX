@@ -38,7 +38,7 @@ needed by this adapter. ForensiX analysis remains offline and local by default.
   the source digest against the ForensiX evidence manifest.
 - Input is capped at 256 MiB for this initial in-memory adapter. Larger
   evidence requires a future streaming interface rather than bypassing the cap.
-- Extracted strings and indicators preserve REA-reported byte offsets.
+- Extracted strings preserve their source byte offsets. REA's current indicator offset identifies the containing extracted string, not necessarily the exact start byte of the indicator token; ForensiX preserves that limitation rather than fabricating a more precise offset.
 - The adapter's confidence values are conservative ForensiX triage policy
   values. They are not calibrated probabilities or confidence scores supplied
   by REA and must not be presented as scientific certainty.
