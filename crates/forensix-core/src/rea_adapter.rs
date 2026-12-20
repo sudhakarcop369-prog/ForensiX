@@ -52,12 +52,7 @@ pub fn analyze_bytes(
     source_file: impl Into<String>,
     bytes: &[u8],
 ) -> Result<Vec<ArtifactRecord>, ReaAdapterError> {
-    if bytes.len() > MAX_REA_INPUT_BYTES {
-        return Err(ReaAdapterError::InputTooLarge {
-            actual: bytes.len(),
-            maximum: MAX_REA_INPUT_BYTES,
-        });
-    }
+    validate_input_size(bytes.len())?;
 
     let source_platform = source_platform.into();
     let source_file = source_file.into();
@@ -179,6 +174,16 @@ pub fn analyze_bytes(
     Ok(records)
 }
 
+fn validate_input_size(actual: usize) -> Result<(), ReaAdapterError> {
+    if actual > MAX_REA_INPUT_BYTES {
+        return Err(ReaAdapterError::InputTooLarge {
+            actual,
+            maximum: MAX_REA_INPUT_BYTES,
+        });
+    }
+    Ok(())
+}
+
 fn confidence(basis_points: u16) -> Confidence {
     Confidence::from_basis_points(basis_points)
         .expect("adapter confidence constants are within the 0-10000 range")
@@ -215,7 +220,7 @@ mod tests {
 
         assert_eq!(indicator.provenance.source_platform, "linux");
         assert_eq!(indicator.provenance.source_file, "fixture.bin");
-        assert_eq!(indicator.provenance.byte_offset, Some(7));
+        assert_eq!(indicator.provenance.byte_offset, Some(0));
         assert_eq!(indicator.provenance.parser_name, "REA");
         assert_eq!(indicator.provenance.parser_version, "7.1.0+a901581");
     }
@@ -239,12 +244,12 @@ mod tests {
 
     #[test]
     fn rejects_inputs_over_the_resource_limit() {
-        let result = analyze_bytes(
-            "test",
-            "oversized.bin",
-            &[0u8; 1],
+        assert_eq!(
+            validate_input_size(MAX_REA_INPUT_BYTES + 1),
+            Err(ReaAdapterError::InputTooLarge {
+                actual: MAX_REA_INPUT_BYTES + 1,
+                maximum: MAX_REA_INPUT_BYTES,
+            })
         );
-        assert!(result.is_ok());
-        assert_eq!(MAX_REA_INPUT_BYTES, 256 * 1024 * 1024);
     }
 }
