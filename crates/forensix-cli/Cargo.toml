@@ -1,0 +1,13 @@
+[package]
+name = "forensix"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+forensix-core = { path = "../forensix-core" }
+
+[lints]
+workspace = true
