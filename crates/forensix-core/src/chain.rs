@@ -83,9 +83,7 @@ impl CustodyChain {
             } else {
                 Some(self.entries[index - 1].entry_sha256.clone())
             };
-            if entry.sequence != index as u64
-                || entry.previous_entry_sha256 != expected_previous
-            {
+            if entry.sequence != index as u64 || entry.previous_entry_sha256 != expected_previous {
                 return Err(ChainError::VerificationFailed(index));
             }
 
@@ -112,11 +110,12 @@ fn canonical_entry_payload(
     previous: Option<&str>,
 ) -> String {
     // Length-prefix variable fields so delimiter characters cannot make the encoding ambiguous.
+    let previous = previous.unwrap_or("");
     format!(
-        "{sequence}:{}:{action}:{}:{sha256}:{}:{sha512}:{}:{}",
+        "{sequence}:{}:{action}:{}:{sha256}:{}:{sha512}:{}:{previous}",
         action.len(),
         sha256.len(),
         sha512.len(),
-        previous.unwrap_or(""),
+        previous.len(),
     )
 }
