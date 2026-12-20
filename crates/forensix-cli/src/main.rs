@@ -39,7 +39,10 @@ enum Commands {
 fn main() -> Result<()> {
     match Cli::parse().command {
         Commands::Info => {
-            println!("ForensiX {} — foundational engine", env!("CARGO_PKG_VERSION"));
+            println!(
+                "ForensiX {} — foundational engine",
+                env!("CARGO_PKG_VERSION")
+            );
             println!("Evidence analysis: local/offline by default");
             println!("REA engine: pinned deterministic analysis library");
             println!("Status: early development; see repository capability notes");
@@ -53,11 +56,7 @@ fn main() -> Result<()> {
     }
 }
 
-fn analyze_file(
-    evidence: PathBuf,
-    platform: String,
-    output: Option<PathBuf>,
-) -> Result<()> {
+fn analyze_file(evidence: PathBuf, platform: String, output: Option<PathBuf>) -> Result<()> {
     let file = File::open(&evidence)
         .with_context(|| format!("cannot open evidence read-only: {}", evidence.display()))?;
     let size = file.metadata()?.len();
@@ -93,7 +92,11 @@ fn analyze_file(
                 })?;
             destination.write_all(&report)?;
             destination.write_all(b"\n")?;
-            println!("Wrote {} forensic records to {}", records.len(), path.display());
+            println!(
+                "Wrote {} forensic records to {}",
+                records.len(),
+                path.display()
+            );
         }
         None => {
             let stdout = std::io::stdout();
