@@ -83,9 +83,7 @@ impl CustodyChain {
             } else {
                 Some(self.entries[index - 1].entry_sha256.clone())
             };
-            if entry.sequence != index as u64
-                || entry.previous_entry_sha256 != expected_previous
-            {
+            if entry.sequence != index as u64 || entry.previous_entry_sha256 != expected_previous {
                 return Err(ChainError::VerificationFailed(index));
             }
 
