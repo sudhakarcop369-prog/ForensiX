@@ -64,3 +64,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [docs/ROA
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Reused analysis engine
+
+ForensiX pins the MIT-licensed REA 7.1.0 Rust analysis engine at an exact
+upstream commit. The ForensiX adapter converts selected deterministic results
+into ForensiX artifact and provenance records. The adapter uses caller-supplied
+bytes, has an explicit 256 MiB input limit, and does not include REA's
+autonomous-agent or external-provider crates. See
+[`docs/INTEGRATION-REA.md`](docs/INTEGRATION-REA.md) and
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+The initial CLI triage command is:
+
+```sh
+forensix analyze ./evidence/sample.bin --platform linux --output ./sample-triage.json
+```
+
+The report path must not already exist. The command opens the evidence source
+read-only. This is an early integration, not a declaration that all REA
+formats or forensic parsers have passed ForensiX validation.
