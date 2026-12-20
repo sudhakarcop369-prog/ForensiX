@@ -44,6 +44,8 @@ fn custody_chain_verifies_and_detects_tampering() {
     chain.append("analysed", b"synthetic evidence");
     assert!(chain.verify().is_ok());
 
-    let mut tampered = chain.clone();
-    tampered.entries_mut_for_test();
+    let mut serialized = serde_json::to_value(&chain).unwrap();
+    serialized["entries"][0]["action"] = serde_json::Value::String("altered".into());
+    let tampered: CustodyChain = serde_json::from_value(serialized).unwrap();
+    assert!(tampered.verify().is_err());
 }
