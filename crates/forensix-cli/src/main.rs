@@ -38,21 +38,19 @@ enum Commands {
 
 fn main() -> Result<()> {
     match Cli::parse().command {
-        Commands::Info => print_info(),
+        Commands::Info => {
+            println!("ForensiX {} — foundational engine", env!("CARGO_PKG_VERSION"));
+            println!("Evidence analysis: local/offline by default");
+            println!("REA engine: pinned deterministic analysis library");
+            println!("Status: early development; see repository capability notes");
+            Ok(())
+        }
         Commands::Analyze {
             evidence,
             platform,
             output,
         } => analyze_file(evidence, platform, output),
     }
-}
-
-fn print_info() -> Result<()> {
-    println!("ForensiX {} — foundational engine", env!("CARGO_PKG_VERSION"));
-    println!("Evidence analysis: local/offline by default");
-    println!("REA engine: pinned deterministic analysis library");
-    println!("Status: early development; see repository capability notes");
-    Ok(())
 }
 
 fn analyze_file(
@@ -69,7 +67,8 @@ fn analyze_file(
         );
     }
 
-    let mut bytes = Vec::with_capacity(size as usize);
+    let capacity = usize::try_from(size).context("evidence size is not addressable")?;
+    let mut bytes = Vec::with_capacity(capacity);
     file.take(MAX_REA_INPUT_BYTES as u64 + 1)
         .read_to_end(&mut bytes)
         .context("failed while reading evidence")?;
