@@ -87,12 +87,7 @@ pub fn analyze_bytes(
             }
         }),
         confidence(format_confidence),
-        provenance(
-            &source_platform,
-            &source_file,
-            None,
-            "rea_binary_triage",
-        ),
+        provenance(&source_platform, &source_file, None, "rea_binary_triage"),
     ));
 
     for found in analysis.strings.iter().take(MAX_EXPORTED_STRINGS) {
@@ -162,12 +157,7 @@ pub fn analyze_bytes(
                 "warnings": database.warnings
             }),
             confidence(6_000),
-            provenance(
-                &source_platform,
-                &source_file,
-                None,
-                "rea_sqlite_inventory",
-            ),
+            provenance(&source_platform, &source_file, None, "rea_sqlite_inventory"),
         ));
     }
 
