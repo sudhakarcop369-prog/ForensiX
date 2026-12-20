@@ -1,0 +1,16 @@
+/target/
+/gui/node_modules/
+/gui/dist/
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
